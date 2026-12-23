@@ -20,6 +20,6 @@ jobs:
         run: |
           data="$(mktemp -d)"
           trap 'rm -rf "$data"' EXIT
-          dart run example/recovery_demo.dart prepare "$data"
-          dart run example/recovery_demo.dart recover "$data"
-          dart run example/recovery_demo.dart recover "$data"
+          dart run example/durable_ops_example.dart prepare "$data"
+          dart run example/durable_ops_example.dart recover "$data"
+          dart run example/durable_ops_example.dart recover "$data"

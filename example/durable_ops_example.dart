@@ -148,7 +148,7 @@ class DemoHandler implements OperationHandler {
 
 Future<void> main(List<String> args) async {
   if (args.length != 2 || !{'prepare', 'recover'}.contains(args[0])) {
-    stderr.writeln('Usage: dart run example/recovery_demo.dart '
+    stderr.writeln('Usage: dart run example/durable_ops_example.dart '
         '<prepare|recover> <dedicated-directory>');
     exitCode = 64;
     return;

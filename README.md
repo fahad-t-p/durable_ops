@@ -4,7 +4,7 @@ A persistent operation journal and evidence-driven crash-recovery toolkit for Da
 
 DurableOps addresses a gap between ordinary database writes and a multi-step application operation. If a process exits after the first of several writes, the next process can inspect the accepted intent and its effect evidence, apply only demonstrably missing effects, and report ambiguous outcomes rather than guessing.
 
-**Status: experimental (0.1.0).** The implementation is usable in a controlled local environment and has automated fault-injection and restart tests. It is not a certified transactional database, a cloud-sync engine, or an unconditional exactly-once or power-loss guarantee.
+**Status: experimental (0.1.1).** The implementation is usable in a controlled local environment and has automated fault-injection and restart tests. It is not a certified transactional database, a cloud-sync engine, or an unconditional exactly-once or power-loss guarantee.
 
 **Validated release:** 340 automated tests passed, static analysis reported no issues, and the separate-process interruption/recovery example completed and skipped the final operation on its second recovery. See [TESTING.md](TESTING.md).
 
@@ -34,9 +34,9 @@ The runnable example makes two durable writes to different Hive boxes. The first
 Use a **new, dedicated** directory, never existing application data:
 
 ```sh
-dart run example/recovery_demo.dart prepare demo-data
-dart run example/recovery_demo.dart recover demo-data
-dart run example/recovery_demo.dart recover demo-data
+dart run example/durable_ops_example.dart prepare demo-data
+dart run example/durable_ops_example.dart recover demo-data
+dart run example/durable_ops_example.dart recover demo-data
 ```
 
 Expected key output:
@@ -71,12 +71,11 @@ flowchart TD
 
 ## Using the API
 
-Use the public entry point `package:durable_ops/durable_ops.dart`. Until the package is published, add it to another Dart or Flutter project via a local path dependency:
+Use the public entry point `package:durable_ops/durable_ops.dart`. Add the package to your Dart or Flutter project:
 
 ```yaml
 dependencies:
-  durable_ops:
-    path: ../durable_ops
+  durable_ops: ^0.1.1
   hive: ^2.2.3
 ```
 
@@ -124,7 +123,7 @@ Implement `OperationHandler` for each supported operation type and schema versio
 | `materialise` | Idempotently hand over any downstream obligations. |
 | `verifyHandover` | Verify that each obligation is durably held downstream; a successful call alone is not evidence. |
 
-Then construct `RecoveryEngine(storage, journal, [handler])` and invoke `recoverTenant(tenantId)` or `recoverAll()`. Gate normal writes until startup recovery is complete and unresolved operations are isolated. See the full working handler in [example/recovery_demo.dart](example/recovery_demo.dart).
+Then construct `RecoveryEngine(storage, journal, [handler])` and invoke `recoverTenant(tenantId)` or `recoverAll()`. Gate normal writes until startup recovery is complete and unresolved operations are isolated. See the full working handler in [example/durable_ops_example.dart](example/durable_ops_example.dart).
 
 ## Safety and integration contract
 

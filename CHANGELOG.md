@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Fix example detection on pub.dev.
+- Update example references in documentation and CI.
+
 ## 0.1.0
 
 - Initial standalone extraction of the operation journal and recovery engine.
