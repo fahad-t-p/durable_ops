@@ -1,0 +1,25 @@
+name: Dart CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.12.2
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed lib test example
+      - run: dart analyze
+      - run: dart test
+      - name: Interrupted operation and recovery in separate processes
+        run: |
+          data="$(mktemp -d)"
+          trap 'rm -rf "$data"' EXIT
+          dart run example/recovery_demo.dart prepare "$data"
+          dart run example/recovery_demo.dart recover "$data"
+          dart run example/recovery_demo.dart recover "$data"

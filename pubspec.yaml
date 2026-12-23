@@ -1,0 +1,18 @@
+name: durable_ops
+description: A persistent operation journal and evidence-driven crash recovery toolkit for Dart applications using Hive.
+version: 0.1.0
+repository: https://github.com/fahad-t-p/durable_ops
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  hive: ^2.2.3
+  meta: ^1.12.0
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0
+topics:
+  - offline-first
+  - crash-recovery
+  - journal
+  - hive
+  - durability
