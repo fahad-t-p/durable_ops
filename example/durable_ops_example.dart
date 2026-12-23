@@ -2,7 +2,7 @@
 import 'dart:io';
 
 import 'package:durable_ops/durable_ops.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 
 const tenant = 'demo';
 const operationId = 'create-project';

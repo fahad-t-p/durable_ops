@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:durable_ops/src/durable/durable_counters.dart';
 import 'package:durable_ops/src/durable/durable_write.dart';
 import 'package:durable_ops/src/durable/operation_journal.dart';

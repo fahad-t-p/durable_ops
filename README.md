@@ -1,10 +1,10 @@
 # DurableOps
 
-A persistent operation journal and evidence-driven crash-recovery toolkit for Dart applications backed by Hive.
+A persistent operation journal and evidence-driven crash-recovery toolkit for Dart applications backed by Hive Community Edition.
 
 DurableOps addresses a gap between ordinary database writes and a multi-step application operation. If a process exits after the first of several writes, the next process can inspect the accepted intent and its effect evidence, apply only demonstrably missing effects, and report ambiguous outcomes rather than guessing.
 
-**Status: experimental (0.1.1).** The implementation is usable in a controlled local environment and has automated fault-injection and restart tests. It is not a certified transactional database, a cloud-sync engine, or an unconditional exactly-once or power-loss guarantee.
+**Status: experimental (0.2.0).** The implementation is usable in a controlled local environment and has automated fault-injection and restart tests. It is not a certified transactional database, a cloud-sync engine, or an unconditional exactly-once or power-loss guarantee.
 
 **Validated release:** 340 automated tests passed, static analysis reported no issues, and the separate-process interruption/recovery example completed and skipped the final operation on its second recovery. See [TESTING.md](TESTING.md).
 
@@ -19,7 +19,7 @@ DurableOps addresses a gap between ordinary database writes and a multi-step app
 
 ## Try it now
 
-Requires Dart 3.4 or later; this release was validated on Dart 3.12.2 on Linux with Hive 2.2.3. No Flutter SDK is needed.
+Requires Dart 3.4 or later; this release was validated on Dart 3.12.2 on Linux with Hive CE 2.26.2. No Flutter SDK is needed.
 
 After cloning or downloading the repository, run:
 
@@ -75,15 +75,15 @@ Use the public entry point `package:durable_ops/durable_ops.dart`. Add the packa
 
 ```yaml
 dependencies:
-  durable_ops: ^0.1.1
-  hive: ^2.2.3
+  durable_ops: ^0.2.0
+  hive_ce: ^2.26.2
 ```
 
 Initialize Hive once and use its managed storage coordinator. The acceptance call records an intent; it does **not** perform application mutations.
 
 ```dart
 import 'package:durable_ops/durable_ops.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 
 Future<void> acceptExample(String storageDirectory) async {
   Hive.init(storageDirectory);

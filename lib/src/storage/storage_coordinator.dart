@@ -4,7 +4,7 @@
 import 'dart:async';
 
 import 'package:meta/meta.dart' show visibleForTesting;
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:durable_ops/src/storage/storage_gate.dart';
 
 /// Local storage cannot be used right now. Always an error, never an empty

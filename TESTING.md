@@ -1,6 +1,6 @@
 # Initial release verification
 
-Verified on a Linux environment with Dart SDK 3.12.2 and Hive 2.2.3.
+Verified on a Linux environment with Dart SDK 3.12.2 and Hive CE 2.26.2.
 
 | Check | Result |
 | --- | --- |

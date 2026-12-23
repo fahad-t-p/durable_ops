@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:test/test.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:durable_ops/src/storage/storage_coordinator.dart';
 import 'package:durable_ops/src/storage/storage_gate.dart';
 

@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:durable_ops/src/durable/op_stamp.dart';
 import 'package:durable_ops/src/durable/operation_models.dart';
 import 'package:durable_ops/src/durable/stamp_probe.dart';

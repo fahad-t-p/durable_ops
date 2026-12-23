@@ -13,7 +13,7 @@ jobs:
         with:
           sdk: 3.12.2
       - run: dart pub get
-      - run: dart format --output=none --set-exit-if-changed lib test example
+      - run: dart format --output=none --set-exit-if-changed lib test example tool
       - run: dart analyze
       - run: dart test
       - name: Interrupted operation and recovery in separate processes
@@ -23,3 +23,5 @@ jobs:
           dart run example/durable_ops_example.dart prepare "$data"
           dart run example/durable_ops_example.dart recover "$data"
           dart run example/durable_ops_example.dart recover "$data"
+      - name: Verify WASM compilation
+        run: dart compile wasm tool/wasm_smoke.dart -o /tmp/durable_ops_smoke.wasm

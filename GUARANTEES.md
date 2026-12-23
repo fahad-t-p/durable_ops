@@ -4,7 +4,7 @@ The library separates intent acceptance, application effects, state transitions,
 
 ## Storage model
 
-- Hive 2.2.x, a single owning process and isolate per storage directory. Managed box handles and the storage gate coordinate activity inside that owner; they are not interprocess locks.
+- Hive CE 2.26.x, a single owning process and isolate per storage directory. Managed box handles and the storage gate coordinate activity inside that owner; they are not interprocess locks.
 - The operation journal, registry, and counter boxes use reserved names `op_journal_v1`, `op_registry_v1`, and `storage_meta_v1`. Do not use those names for unrelated data. Isolate test, production, and demo storage.
 - Every applicable local writer uses the managed storage and shared application lock domain. Do not bypass it with raw Hive box writes, mutate live values behind its back, or allow older application versions to discard evidence fields.
 - Freeze structured values as canonical JSON, or implement the owned-write contract. Write the effect and its evidence as a single stored value. A mere matching amount or record image is not sufficient evidence.
